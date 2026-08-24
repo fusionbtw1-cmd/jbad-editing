@@ -834,15 +834,26 @@ function updateMarketplaceAuthUI() {
       ? "Already have an account? Log in"
       : "Need an account? Sign up";
 
-  if (signup) {
-    const role =
-      $("jbadAccountRole").value;
+if (signup) {
+  const role =
+    $("jbadAccountRole").value;
 
-    $("jbadSpecialityField").classList.toggle(
-      "hidden",
-      role !== "editor"
-    );
-  }
+  $("jbadSpecialityField").classList.toggle(
+    "hidden",
+    role !== "editor"
+  );
+}
+
+const nameField = $("jbadAuthName");
+const specialityField = $("jbadAuthSpeciality");
+
+if (nameField) {
+  nameField.required = signup;
+}
+
+if (specialityField) {
+  specialityField.required = signup;
+}
 }
 
 function openMarketplaceAuth(
